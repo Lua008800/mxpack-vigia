@@ -1,0 +1,9 @@
+{
+  "name": "mxpack-vigia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vigia externo: confere o app e avisa por e-mail quando cai ou volta.",
+  "scripts": { "test": "node --test", "vigia": "node vigia.js" },
+  "dependencies": { "nodemailer": "^7.0.0" },
+  "engines": { "node": ">=20" }
+}
