@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      testar:
+        description: 'Enviar e-mail de teste'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,7 +38,7 @@ jobs:
           key: vigia-estado-nunca-existe
           restore-keys: vigia-estado-
       - name: Conferir
-        run: node vigia.js
+        run: node vigia.js ${{ inputs.testar && '--testar' || '' }}
         env:
           EMAIL_HOST: ${{ secrets.EMAIL_HOST }}
           EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
